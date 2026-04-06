@@ -1,43 +1,107 @@
-import { NavLink } from 'react-router-dom';
-import { MapPin, LayoutDashboard, Search, Compass, Info } from 'lucide-react';
+import React from 'react';
 
-const navItems = [
-  { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/explore', icon: Compass, label: 'Explore' },
-  { to: '/pincode', icon: Search, label: 'Pincode' },
-  { to: '/about', icon: Info, label: 'About' },
-];
+export default function Navbar({ activePage, setActivePage }) {
+  const navItems = [
+    { id: 'dashboard', label: 'Dashboard', icon: '◈' },
+    { id: 'explorer', label: 'Explorer', icon: '⬡' },
+    { id: 'search', label: 'Search', icon: '◎' },
+  ];
 
-export default function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-xl border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+    <nav style={{
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      right: 0,
+      zIndex: 1000,
+      background: 'rgba(8, 12, 24, 0.85)',
+      backdropFilter: 'blur(20px)',
+      borderBottom: '1px solid rgba(255,255,255,0.07)',
+      padding: '0 24px',
+    }}>
+      <div style={{
+        maxWidth: 1280,
+        margin: '0 auto',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        height: 64,
+      }}>
         {/* Logo */}
-        <NavLink to="/dashboard" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center group-hover:bg-indigo-500 transition-colors">
-            <MapPin size={18} className="text-white" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{
+            width: 36,
+            height: 36,
+            borderRadius: 10,
+            background: 'linear-gradient(135deg, #6366f1, #a855f7)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: 18,
+            boxShadow: '0 4px 15px rgba(99,102,241,0.4)',
+          }}>
+            📮
           </div>
-          <span className="font-bold text-lg text-white">PinIndia</span>
-        </NavLink>
+          <div>
+            <div style={{
+              fontFamily: "'Space Grotesk', sans-serif",
+              fontWeight: 700,
+              fontSize: 17,
+              background: 'linear-gradient(135deg, #818cf8, #06b6d4)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              lineHeight: 1,
+            }}>
+              PincodeIQ
+            </div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>
+              India Postal Intelligence
+            </div>
+          </div>
+        </div>
 
-        {/* Nav Links */}
-        <div className="flex items-center gap-1">
-          {navItems.map(({ to, icon: Icon, label }) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={({ isActive }) =>
-                `flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
-                  isActive
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-400 hover:text-white hover:bg-white/10'
-                }`
-              }
+        {/* Nav Items */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          {navItems.map(item => (
+            <button
+              key={item.id}
+              onClick={() => setActivePage(item.id)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                padding: '8px 18px',
+                borderRadius: 10,
+                border: 'none',
+                background: activePage === item.id
+                  ? 'rgba(99, 102, 241, 0.15)'
+                  : 'transparent',
+                color: activePage === item.id
+                  ? 'var(--accent-primary-light)'
+                  : 'var(--text-secondary)',
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 14,
+                fontWeight: 500,
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+                borderWidth: 1,
+                borderStyle: 'solid',
+                borderColor: activePage === item.id
+                  ? 'rgba(99, 102, 241, 0.3)'
+                  : 'transparent',
+              }}
             >
-              <Icon size={16} />
-              {label}
-            </NavLink>
+              <span style={{ fontSize: 16 }}>{item.icon}</span>
+              {item.label}
+            </button>
           ))}
+        </div>
+
+        {/* Status */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span className="pulse-dot" style={{ flexShrink: 0 }}></span>
+          <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>API Live</span>
         </div>
       </div>
     </nav>
